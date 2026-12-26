@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="La Confessione: un cammino in sette passi. Guida interattiva di IVE a Torino — Parrocchia Maria Madre della Chiesa. Funziona anche senza connessione.">
+  <meta name="theme-color" content="#FDF9F2">
+
+  <!-- iOS: si può aggiungere alla schermata Home -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="La Confessione">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png?v=1">
+  <link rel="manifest" href="manifest.json">
+
+  <title>La Confessione · IVE a Torino</title>
+
+  <style>
+    :root { color-scheme: light; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #FDF9F2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #loading {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FDF9F2;
+      color: #1C1C18; text-align: center; padding: 24px; box-sizing: border-box;
+      transition: opacity .35s ease;
+    }
+    #loading img {
+      width: 92px; height: 92px; border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(67,42,20,.22);
+      margin-bottom: 20px;
+      border: 1px solid #D3C4B9;
+    }
+    #loading h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px; font-weight: 600; margin: 0 0 4px; letter-spacing: .1px; color: #432A14;
+    }
+    #loading p  { font-size: 13px; margin: 0; color: #7D5808; letter-spacing: .2px; }
+    .spinner {
+      margin-top: 26px; width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid rgba(67,42,20,.15); border-top-color: #432A14;
+      animation: spin 900ms linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .bar {
+      margin-top: 18px; width: 170px; height: 3px; border-radius: 2px;
+      background: rgba(67,42,20,.12); overflow: hidden;
+    }
+    .bar span {
+      display: block; width: 40%; height: 100%; border-radius: 2px;
+      background: #7D5808; animation: slide 1.4s ease-in-out infinite;
+    }
+    @keyframes slide { 0% { transform: translateX(-100%);} 100% { transform: translateX(350%);} }
+    #secs { margin-top: 14px; font-size: 12px; color: rgba(28,28,24,.45); font-variant-numeric: tabular-nums; }
+    #loading.hide { opacity: 0; pointer-events: none; }
+    noscript { color: #432A14; display: block; padding: 24px; font-size: 15px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <img src="icons/Icon-192.png" alt="">
+    <h1>La Confessione</h1>
+    <p>IVE a Torino · Maria Madre della Chiesa</p>
+    <div class="spinner"></div>
+    <div class="bar"><span></span></div>
+    <div id="secs">preparazione dell'app…</div>
+  </div>
+
+  <noscript>
+    Per usare la guida alla Confessione serve JavaScript: attivalo nel browser e ricarica la pagina.
+  </noscript>
+
+  <script>
+    // L'app vive su confessione.regeomaria.net: l'eventuale indirizzo github.io
+    // (vecchio link, cache dei motori) porta sempre al dominio buono.
+    if (location.hostname.endsWith('github.io')) {
+      location.replace('https://confessione.regeomaria.net/' + location.search + location.hash);
+    }
+  </script>
+
+  <script src="bootstrap.js" data-sw-bootstrap defer></script>
+
+  <script>
+    // Schermata di attesa: sparisce al primo fotogramma vero di Flutter.
+    (function () {
+      var el = document.getElementById('loading');
+      var secs = document.getElementById('secs');
+      var t0 = Date.now();
+      var done = false;
+
+      function hide() {
+        if (done) return;
+        done = true;
+        el.classList.add('hide');
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
+      }
+
+      window.addEventListener('flutter-first-frame', hide, { once: true });
+      window.addEventListener('flutter-first-frame-custom', hide, { once: true });
+
+      // Rete di sicurezza: se l'evento non arriva, si guarda il DOM di Flutter.
+      var poll = setInterval(function () {
+        var pane = document.querySelector('flt-glass-pane') || document.querySelector('flutter-view');
+        var canvas = pane && pane.shadowRoot ? pane.shadowRoot.querySelector('canvas') : null;
+        if (canvas) { clearInterval(poll); hide(); }
+      }, 400);
+
+      setInterval(function () {
+        if (done) return;
+        var s = Math.round((Date.now() - t0) / 1000);
+        if (s < 3) secs.textContent = 'preparazione dell’app…';
+        else if (s < 8) secs.textContent = 'caricamento dei contenuti… (' + s + ' s)';
+        else if (s < 20) secs.textContent = 'quasi pronto… (' + s + ' s)';
+        else secs.textContent = 'la prima volta può richiedere qualche secondo (' + s + ' s)';
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

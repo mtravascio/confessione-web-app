@@ -1,0 +1,37 @@
+{
+    "name": "La Confessione – IVE a Torino",
+    "short_name": "Confessione",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#FDF9F2",
+    "theme_color": "#432A14",
+    "description": "La Confessione: un cammino in sette passi. Guida interattiva di IVE a Torino — esame di coscienza, rito e preghiere, anche senza connessione.",
+    "lang": "it",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

@@ -1,0 +1,282 @@
+(()=>{var T=()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{builtins:["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11]));var _={blink:!0,gecko:!1,webkit:!1,unknown:!1},F=()=>navigator.vendor==="Google Inc."||navigator.userAgent.includes("Edg/")?"blink":navigator.vendor==="Apple Computer, Inc."?"webkit":navigator.vendor===""&&navigator.userAgent.includes("Firefox")?"gecko":"unknown",C=F(),K=()=>typeof ImageDecoder>"u"?!1:C==="blink",B=()=>typeof Intl.v8BreakIterator<"u"&&typeof Intl.Segmenter<"u",D=()=>typeof window.TextCluster<"u",$=()=>{let n=navigator.userAgent.match(/firefox\/(\d+)/i);return n?parseInt(n[1],10):-1},O=()=>C==="gecko"&&$()<147?!1:window._flutter?.supportsDart2Wasm??T(),M=()=>{let n=document.createElement("canvas");return n.width=1,n.height=1,n.getContext("webgl2")!=null?2:n.getContext("webgl")!=null?1:-1},H=()=>window.chrome&&chrome.runtime&&chrome.runtime.id,g={browserEngine:C,hasImageCodecs:K(),hasChromiumBreakIterators:B(),hasTextCluster:D(),get supportsDart2Wasm(){return O()},crossOriginIsolated:window.crossOriginIsolated,webGLVersion:M(),isChromeExtension:H()};function w(...n){return new URL(E(...n),document.baseURI).toString()}function E(...n){return n.filter(e=>!!e).map((e,s)=>s===0?I(e):z(I(e))).filter(e=>e.length).join("/")}function z(n){let e=0;for(;e<n.length&&n.charAt(e)==="/";)e++;return n.substring(e)}function I(n){let e=n.length;for(;e>0&&n.charAt(e-1)==="/";)e--;return n.substring(0,e)}function U(n,e){return n.canvasKitBaseUrl?n.canvasKitBaseUrl:e.engineRevision&&!e.useLocalCanvasKit?E("https://www.gstatic.com/flutter-canvaskit",e.engineRevision):"canvaskit"}var y=class{constructor(){this._scriptLoaded=!1}setTrustedTypesPolicy(e){this._ttPolicy=e}async loadEntrypoint(e){let{entrypointUrl:s=w("main.dart.js"),onEntrypointLoaded:r,nonce:t}=e||{};return this._loadJSEntrypoint(s,r,t)}async load(e,s,r,t,i){i??=d=>{d.initializeEngine(r).then(u=>u.runApp())};let{entrypointBaseUrl:a}=r,{entryPointBaseUrl:l}=r;if(!a&&l&&(console.warn("[deprecated] `entryPointBaseUrl` is deprecated and will be removed in a future release. Use `entrypointBaseUrl` instead."),a=l),e.compileTarget==="dart2wasm")return this._loadWasmEntrypoint(e,s,a,i,r?.wasmDeferredModulesLoader);{let d=e.mainJsPath??"main.dart.js",u=w(a,d);return this._loadJSEntrypoint(u,i,t)}}didCreateEngineInitializer(e){typeof this._didCreateEngineInitializerResolve=="function"&&(this._didCreateEngineInitializerResolve(e),this._didCreateEngineInitializerResolve=null,delete _flutter.loader.didCreateEngineInitializer),typeof this._onEntrypointLoaded=="function"&&this._onEntrypointLoaded(e)}_loadJSEntrypoint(e,s,r){let t=typeof s=="function";if(!this._scriptLoaded){this._scriptLoaded=!0;let i=this._createScriptTag(e,r);if(t)console.debug("Injecting <script> tag. Using callback."),this._onEntrypointLoaded=s,document.head.append(i);else return new Promise((a,l)=>{console.debug("Injecting <script> tag. Using Promises. Use the callback approach instead!"),this._didCreateEngineInitializerResolve=a,i.addEventListener("error",l),document.head.append(i)})}}async _loadWasmEntrypoint(e,s,r,t,i){if(!this._scriptLoaded){this._scriptLoaded=!0,this._onEntrypointLoaded=t;let{mainWasmPath:a,jsSupportRuntimePath:l}=e,d=w(r,a),u=w(r,l);this._ttPolicy!=null&&(u=this._ttPolicy.createScriptURL(u));let p=(await import(u)).compileStreaming(fetch(d)),o;e.renderer==="skwasm"?o=(async()=>{let h=await s.skwasm;return window._flutter_skwasmInstance=h,{skwasm:h.wasmExports,skwasmWrapper:h,ffi:{memory:h.wasmMemory}}})():o=Promise.resolve({});let f=await p,v=(h,R)=>Promise.all(h.map(L=>fetch(w(r,L)).then(j=>R(L,j))));await(await f.instantiate(await o,{loadDeferredModules:i||v})).invokeMain()}}_createScriptTag(e,s){let r=document.createElement("script");r.type="application/javascript",s&&(r.nonce=s);let t=e;return this._ttPolicy!=null&&(t=this._ttPolicy.createScriptURL(e)),r.src=t,r}};async function P(n,e,s){if(e<0)return n;let r,t=new Promise((i,a)=>{r=setTimeout(()=>{a(new Error(`${s} took more than ${e}ms to resolve. Moving on.`,{cause:P}))},e)});return Promise.race([n,t]).finally(()=>{clearTimeout(r)})}var b=class{setTrustedTypesPolicy(e){this._ttPolicy=e}loadServiceWorker(e){if(!e||!("serviceWorker"in navigator))return Promise.resolve();let s=()=>{console.warn(`Loading the service worker using Flutter bootstrap is deprecated and will stop working in a future release.
+For more details, see: https://github.com/flutter/flutter/issues/156910`)},r=()=>{let{serviceWorkerVersion:t,serviceWorkerUrl:i=w(`flutter_service_worker.js?v=${t}`),timeoutMillis:a=4e3}=e,l=i;this._ttPolicy!=null&&(l=this._ttPolicy.createScriptURL(l));let d=navigator.serviceWorker.register(l).then(u=>this._getNewServiceWorker(u,t)).then(this._waitForServiceWorkerActivation);return P(d,a,"prepareServiceWorker")};return e.serviceWorkerUrl!=null?(s(),r()):navigator.serviceWorker.getRegistration().then(t=>t?r():Promise.resolve())}async _getNewServiceWorker(e,s){if(!e.active&&(e.installing||e.waiting))return console.debug("Installing/Activating first service worker."),e.installing||e.waiting;if(e.active.scriptURL.endsWith(s))return console.debug("Loading from existing service worker."),e.active;{let r=await e.update();return console.debug("Updating service worker."),r.installing||r.waiting||r.active}}async _waitForServiceWorkerActivation(e){if(!e||e.state==="activated")if(e){console.debug("Service worker already active.");return}else throw new Error("Cannot activate a null service worker!");return new Promise((s,r)=>{e.addEventListener("statechange",()=>{e.state==="activated"&&(console.debug("Activated new service worker."),s())})})}};var k=class{constructor(e,s="flutter-js"){let r=e||[/\.js$/,/\.mjs$/];window.trustedTypes&&(this.policy=trustedTypes.createPolicy(s,{createScriptURL:function(t){if(t.startsWith("blob:"))return t;let i=new URL(t,window.location),a=i.pathname.split("/").pop();if(r.some(d=>d.test(a)))return i.toString();console.error("URL rejected by TrustedTypes policy",s,":",t,"(download prevented)")}}))}};var S=(n,e)=>{let s=window._flutter?.buildConfig?.wasmHashes,r=s?.[e];if(!r&&e?.includes("/")){let c=e.split("/").pop();r=s?.[c]}let t=!!navigator.crossOriginStorage?.getFileHandle;t&&console.log("Cross-Origin Storage is supported. See https://wicg.github.io/cross-origin-storage/ for more details.");let i={headers:{"Content-Type":"application/wasm"}},a=async c=>{let p={algorithm:"SHA-256",value:c};try{let f=await(await navigator.crossOriginStorage.getFileHandle(p)).getFile();return new Response(f.stream(),i)}catch(o){o&&o.name!=="NotFoundError"&&o.name!=="NotAllowedError"&&console.warn("Unexpected error during retrieval of "+e+" (hash: "+c+").",o)}},l=(c,p)=>{let o={algorithm:"SHA-256",value:c};(async()=>{try{let v=await(await navigator.crossOriginStorage.getFileHandle(o,{create:!0,origins:"*"})).createWritable();await p.pipeTo(v)}catch(f){p.cancel().catch(()=>{}),console.warn(`Error storing ${e} (hash: ${c}):`,f)}})()},d=async()=>{if(t&&r){let p=await a(r);if(p)return p}let c=await fetch(n);if(t&&r&&c.ok&&c.body){let[p,o]=c.body.tee();return l(r,o),new Response(p,i)}return c},u=WebAssembly.compileStreaming(d());return(c,p)=>((async()=>{let o=await u,f=await WebAssembly.instantiate(o,c);p(f,o)})(),{})};var A=(n,e,s,r)=>(window.flutterCanvasKitLoaded=(async()=>{if(window.flutterCanvasKit)return window.flutterCanvasKit;let t=s.hasChromiumBreakIterators&&s.hasImageCodecs;if(!t&&e.canvasKitVariant=="chromium")throw"Chromium CanvasKit variant specifically requested, but unsupported in this browser";let i=t&&e.canvasKitVariant!=="full",a=i&&e.preferWebParagraph&&s.hasTextCluster,l=r;a?l=w(l,"webparagraph"):i&&(l=w(l,"chromium"));let d=w(l,"canvaskit.js");n.flutterTT.policy&&(d=n.flutterTT.policy.createScriptURL(d));let u="canvaskit.wasm";a?u="webparagraph/canvaskit.wasm":i&&(u="chromium/canvaskit.wasm");let c=S(w(l,"canvaskit.wasm"),u),p=await import(d);return window.flutterCanvasKit=await p.default({instantiateWasm:c}),window.flutterCanvasKit})(),window.flutterCanvasKitLoaded);var x=async(n,e,s,r)=>{let t=!s.hasImageCodecs||!s.hasChromiumBreakIterators;t&&e.enableWimp&&console.error("Flutter Web: wimp_heavy is required but it hasn't been implemented yet.");let i=t?"skwasm_heavy":e.enableWimp?"wimp":"skwasm",a=w(r,`${i}.js`),l=a;n.flutterTT.policy&&(l=n.flutterTT.policy.createScriptURL(l));let d=S(w(r,`${i}.wasm`),`${i}.wasm`),u=await import(l);return!s.crossOriginIsolated&&!e.forceSingleThreadedSkwasm&&!e.suppressMultithreadingWarning&&console.warn(`Flutter Web: Skwasm uses multi-threading and web workers for better performance, but your page needs to be cross-origin isolated to support multi-threading. Skwasm will run in single-threaded mode.
+To enable multithreading, serve your app with these HTTP response headers:
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+See https://web.dev/articles/coop-coep for guidance.
+To silence this warning, set \`suppressMultithreadingWarning: true\` in your Flutter configuration.`),await u.default({skwasmSingleThreaded:!s.crossOriginIsolated||s.isChromeExtension||e.forceSingleThreadedSkwasm,instantiateWasm:d,locateFile:(c,p)=>c.endsWith(".ww.js")?URL.createObjectURL(new Blob([`
+"use strict";
+
+let eventListener;
+eventListener = (message) => {
+    const pendingMessages = [];
+    const data = message.data;
+    data["instantiateWasm"] = (info,receiveInstance) => {
+        const instance = new WebAssembly.Instance(data["wasm"], info);
+        return receiveInstance(instance, data["wasm"])
+    };
+    import(data.js).then(async (skwasm) => {
+        await skwasm.default(data);
+
+        removeEventListener("message", eventListener);
+        for (const message of pendingMessages) {
+            dispatchEvent(message);
+        }
+    });
+    removeEventListener("message", eventListener);
+    eventListener = (message) => {
+
+        pendingMessages.push(message);
+    };
+
+    addEventListener("message", eventListener);
+};
+addEventListener("message", eventListener);
+`],{type:"application/javascript"})):w(r,c),mainScriptUrlOrBlob:a})};var W=class{async loadEntrypoint(e){let{serviceWorker:s,...r}=e||{},t=new k,i=new b;i.setTrustedTypesPolicy(t.policy),await i.loadServiceWorker(s).catch(l=>{console.warn("Exception while loading service worker:",l)});let a=new y;return a.setTrustedTypesPolicy(t.policy),this.didCreateEngineInitializer=a.didCreateEngineInitializer.bind(a),a.loadEntrypoint(r)}async load({serviceWorkerSettings:e,onEntrypointLoaded:s,nonce:r,config:t}={}){t??={};let i=_flutter.buildConfig;if(!i)throw"FlutterLoader.load requires _flutter.buildConfig to be set";let a=g.supportsDart2Wasm,l=t.wasmAllowList?.[g.browserEngine]??_[g.browserEngine],d=m=>{switch(m){case"skwasm":return a?g.webGLVersion>0?null:"Skwasm requires WebGL support; this browser does not provide it.":"Skwasm requires WebAssembly features (WasmGC, SIMD, js-string builtins, try_table) that this browser does not support.";default:return null}},u=m=>{if(m.compileTarget==="dart2wasm"){if(!a)return"dart2wasm requires WebAssembly features (WasmGC, SIMD, js-string builtins, try_table) that this browser does not support.";if(!l)return t.wasmAllowList?.[g.browserEngine]===!1?`WebAssembly is disabled by your wasmAllowList configuration for browser engine "${g.browserEngine}".`:`WebAssembly is disabled by default for browser engine "${g.browserEngine}".`}return t.renderer&&t.renderer!=m.renderer?`The application is configured to use the "${t.renderer}" renderer; this build targets "${m.renderer}".`:d(m.renderer)},c,p=[];for(let m of i.builds){let h=u(m);if(h===null){c=m;break}p.push({candidate:m,reason:h})}if(t.verboseBuildSelection)for(let m of p)console.warn(`Flutter Web: build ${m.candidate.compileTarget}/${m.candidate.renderer} was skipped: ${m.reason}`);if(!c)throw console.warn("Flutter Web: no compatible build found for this browser."+(t.verboseBuildSelection?"":" Set `verboseBuildSelection: true` in your Flutter configuration to see why each candidate was rejected.")),new Error("FlutterLoader could not find a build compatible with configuration and environment.");let o={};o.flutterTT=new k,e&&(o.serviceWorkerLoader=new b,o.serviceWorkerLoader.setTrustedTypesPolicy(o.flutterTT.policy),await o.serviceWorkerLoader.loadServiceWorker(e).catch(m=>{console.warn("Exception while loading service worker:",m)}));let f=U(t,i);c.renderer==="canvaskit"?o.canvasKit=A(o,t,g,f):c.renderer==="skwasm"&&(o.skwasm=x(o,t,g,f));let v=new y;return v.setTrustedTypesPolicy(o.flutterTT.policy),this.didCreateEngineInitializer=v.didCreateEngineInitializer.bind(v),v.load(c,o,t,r,s)}};window._flutter||(window._flutter={});window._flutter.loader||(window._flutter.loader=new W);})();
+;
+(function(){var Y="-manifest",$e="https://www.gstatic.com/flutter-canvaskit",b="canvaskit",_e=3e3,Re=1e4,q=4e3,_t=6e4,B=1e4,X=3e3,N=3e4,Pe=12e4,p={start:0,init:1,sw:2,canvaskit:20,assets:80,dartEntryLoaded:85,dartEntry:90,dartInit:100},E={silent:0,error:1,warn:2,info:3},Q="info",$=E[Q],T=Q;function Ie(e){return typeof e=="string"&&e in E}function Z(e){if(e==null||e==="")return T;const t=typeof e=="string"?e.trim().toLowerCase():e;return Ie(t)?(T=t,$=E[t],T):(console.warn(`[Bootstrap] Config: unknown logLevel ${JSON.stringify(e)}; expected silent, error, warn or info, keeping ${T}`),T)}var d={info(...e){$>=E.info&&console.log(...e)},warn(...e){$>=E.warn&&console.warn(...e)},error(...e){$>=E.error&&console.error(...e)}},M={starting:"Starting",environment:"Checking environment",worker:"Registering service worker",update:"Installing update",engine:"Loading rendering engine",app:"Loading application",resources:"Loaded {done} of {total} resources",initializing:"Initializing Flutter engine",running:"Starting application",failed:"The application could not be loaded",offline:"You appear to be offline",reload:"Reload",reset:"Clear the cache and reload"};function Be(e){const t={...M};if(!e||typeof e!="object")return t;for(const[r,n]of Object.entries(e))ee(M,r)&&(typeof n!="string"||n===""||(t[r]=n));return t}function Ne(e,t){return e.replace(/\{(\w+)\}/g,(r,n)=>ee(t,n)?String(t[n]):r)}function ee(e,t){return Object.prototype.hasOwnProperty.call(e,t)}function Me(e){if(!e)return{};const t=e.dataset.config;if(!t)return{};let r;try{r=JSON.parse(t)}catch{return d.warn("[Bootstrap] Invalid data-config JSON, using defaults"),{}}return!r||typeof r!="object"||Array.isArray(r)?(d.warn("[Bootstrap] data-config is not a JSON object, using defaults"),{}):r}function te(){return document.querySelector("script[data-sw-bootstrap]")}function Fe(e,t){const r=e.uiDefaults??{};return Z(t.logLevel),{build:e,ui:je({strings:Be(t.strings??r.strings),logo:t.logo??r.logo??"",title:t.title??r.title??"",theme:t.theme??r.theme??"auto",color:t.color??r.color??L,showPercentage:t.showPercentage??r.showPercentage??!0,showWidget:t.showWidget??r.showWidget??!0,minProgress:t.minProgress??r.minProgress??0,maxProgress:t.maxProgress??r.maxProgress??90})}}var Oe=new Set(["light","dark","auto"]),L="#25D366",Ue=/[;{}"'\\]|\/\*|<|>/;function De(e){if(Ue.test(e))return!0;let t=0;for(const r of e)if(r==="(")t++;else if(r===")"&&--t<0)return!0;return t!==0}var re=/^#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])?$/i,ne=/^#[0-9a-f]{6}$/i,se=/^#[0-9a-f]{8}$/i;function ie(e,t){if(typeof t=="boolean")return t;const r=typeof t=="string"?t.trim().toLowerCase():"",n=r==="true"?!0:r==="false"?!1:!!t;return w(`${e} ${JSON.stringify(t)} is not a boolean, using ${n}`),n}function w(e){d.warn(`[Bootstrap] Config: ${e}`)}function oe(e){const t=re.exec(e);return t?"#"+t.slice(1).filter(Boolean).map(r=>r+r).join(""):e}function Ke(e,t){const r=oe(e);return ne.test(r)?r+t:se.test(r)?r.slice(0,7)+t:`${e}${t}`}function je(e){const t=e;let r=e.theme;const n=typeof t.theme=="string"?t.theme.trim().toLowerCase():"";Oe.has(n)?r=n:(w(`unknown theme ${JSON.stringify(t.theme)}; expected light, dark or auto, using light`),r="light");const s=ie("showPercentage",t.showPercentage),i=ie("showWidget",t.showWidget);let a=e.color;typeof t.color=="string"&&re.test(t.color)?a=oe(t.color):typeof t.color!="string"?(a=L,w(`color ${JSON.stringify(t.color)} is not a string, using ${L}`)):De(t.color)?(a=L,w(`color ${JSON.stringify(t.color)} is not a usable CSS colour, using ${L}`)):ne.test(t.color)||se.test(t.color)||w(`color ${JSON.stringify(t.color)} is not #rgb, #rrggbb or #rrggbbaa; glow and pulse effects may not render`);let o=ae("minProgress",t.minProgress,0),g=ae("maxProgress",t.maxProgress,90);return o>g&&(w(`minProgress ${o} > maxProgress ${g}, swapping them`),[o,g]=[g,o]),{...e,theme:r,showPercentage:s,showWidget:i,color:a,minProgress:o,maxProgress:g}}function ae(e,t,r){const n=typeof t=="number"?t:typeof t=="string"&&t.trim()!==""?Number(t):NaN;if(!Number.isFinite(n))return w(`${e} ${JSON.stringify(t)} is not a number, using ${r}`),r;typeof t=="string"&&w(`${e} given as a string ${JSON.stringify(t)}, using ${n}`);const s=Math.min(100,Math.max(0,n));return s!==n&&w(`${e} ${n} is outside 0..100, using ${s}`),s}var le="color: #25D366; font-weight: bold; font-size: 14px;",_="color: #888; font-weight: normal;",R="color: #fff; font-weight: bold;",ce="color: #25D366; font-weight: bold;",de="color: #aaa;";function Ve(e){const t=e.builds.find(n=>n.renderer)?.renderer??"unknown",r=e.builds.find(n=>n.compileTarget)?.compileTarget??"unknown";d.info(`%c┌─ Service Worker Bootstrap %c
+%cEngine:   %c%s%c
+%cSW:      %c%s%c
+%cRenderer: %c%s%c
+%cTarget:   %c%s%c
+%c└──────────────────────────`,le,"",_,R,e.engineRevision.slice(0,10)+"...","",_,R,e.swVersion,"",_,R,t,"",_,R,r,"",le)}function l(e,t){d.info(`%c[${e}]%c ${t}`,ce,de)}function ze(e,t){const r=He(e,20);d.info(`%c${r} ${Math.round(e)}%%%c ${t}`,ce,de)}function He(e,t){const r=Math.round(e/100*t),n=t-r;return"█".repeat(r)+"░".repeat(n)}async function ue(e,t=Re){const r=new AbortController,n=setTimeout(()=>r.abort(),t);try{return await fetch(e,{signal:r.signal})}finally{clearTimeout(n)}}async function F(e,t,r){let n;const s=new Promise(i=>{n=setTimeout(()=>i(r),t)});try{return await Promise.race([e,s])}finally{n!==void 0&&clearTimeout(n)}}var ge=Symbol("sw-registration-timeout");async function Ge(e,t){if(!("serviceWorker"in navigator))return l("SW","Service Workers not supported"),null;const r=await F(Je(e,t),B,ge);return r===ge?(l("SW",`Registration did not settle in ${B}ms (service worker job queue is likely blocked); continuing without SW`),null):r}async function Je(e,t){await st();const r=`${e}?v=${encodeURIComponent(t)}`;try{l("SW",`Registering ${r}`);const n=await navigator.serviceWorker.register(r,{updateViaCache:"none"});return l("SW","Registered successfully"),Ye(n),await fe(n)||(n.installing??n.waiting)&&navigator.serviceWorker.controller||(await ot(n)?l("SW","Activated"):l("SW","Activation timed out, continuing without SW")),n}catch(n){return l("SW",`Registration failed: ${n instanceof Error?n.message:String(n)}`),null}}function Ye(e){const t=r=>{const n=()=>{r.state==="installed"&&navigator.serviceWorker.controller!==null&&(l("SW","Update available (new version installed)"),window.dispatchEvent(new CustomEvent("sw-update-available",{detail:{registration:e}})))};r.addEventListener("statechange",n)};e.installing&&t(e.installing),e.addEventListener("updatefound",()=>{e.installing&&t(e.installing)})}function he(){try{const e=navigator.serviceWorker?.controller?.scriptURL;return e&&new URL(e,window.location.href).searchParams.get("v")||null}catch{return null}}function qe(e){const t=r=>{r.data?.type==="sw-progress"&&e(r.data)};return navigator.serviceWorker.addEventListener("message",t),()=>navigator.serviceWorker.removeEventListener("message",t)}function Xe(e){const t=navigator.serviceWorker;typeof t?.addEventListener=="function"&&t.addEventListener("message",r=>{const n=r.data;n?.type==="sw-lifecycle"&&(n.status==="failed"&&(d.warn(`[SW] ${n.phase} failed in v${n.swVersion}`+(n.isQuota?" (storage quota)":"")+(n.reason?`: ${n.reason}`:"")),e?.(n)),window.dispatchEvent(new CustomEvent("sw-lifecycle",{detail:n})))})}async function fe(e){const t=e.waiting;if(!t)return!1;l("SW","Waiting worker present at bootstrap; activating");const r=pe(navigator.serviceWorker.controller,q);return t.postMessage({type:"skipWaiting"}),await r?(l("SW","New worker took control during bootstrap"),!0):(l("SW","Waiting-worker handoff timed out, continuing with old"),!1)}function pe(e,t){const r=navigator.serviceWorker;return r.controller!==e?Promise.resolve(!0):new Promise(n=>{const s=o=>{clearTimeout(a),r.removeEventListener("controllerchange",i),n(o)},i=()=>s(!0),a=setTimeout(()=>s(!1),t);r.addEventListener("controllerchange",i)})}var O="sw-engine-update-reload",Qe=N/3;async function Ze(e,t,r){t||d.warn('[Bootstrap] The build config has no engineRevision, so the engine of a new deploy cannot be compared with the current one: every update waits for the new service worker to install before the app loads. Regenerate from a `flutter build web` output whose flutter_bootstrap.js carries "engineRevision".');const n=navigator.serviceWorker?.controller,s=e.installing??e.waiting;if(!n||!s)return A(),!1;const i=s===e.waiting,a=await tt(n);if(t&&a===t)return l("SW","Newer worker pending on the same engine; continuing with the current one until reload"),A(),!1;l("SW",a?`Engine changed (${a.slice(0,10)} → ${t.slice(0,10)}); switching to the new worker first`:"Engine of the current worker is unknown; switching to the new worker first"),r?.();const o=r?setInterval(r,Qe):void 0;try{if(!await et(e,s,n,i))return!1}finally{clearInterval(o)}try{if(sessionStorage.getItem(O))return l("SW","Handover to the new worker failed again; continuing with the current one"),!1;sessionStorage.setItem(O,"1")}catch{return!1}return l("SW","Handover to the new worker did not land; reloading once"),self.location.reload(),!0}async function et(e,t,r,n){return await rt(t,6e4)?!n&&await fe(e)?(A(),!1):navigator.serviceWorker.controller!==r||(t.state==="activating"||t.state==="activated")&&await pe(r,4e3)?(l("SW","New worker took control during bootstrap"),A(),!1):!0:(l("SW","New worker did not install; continuing with the current one"),!1)}function A(){try{sessionStorage.removeItem(O)}catch{}}function tt(e){const t=navigator.serviceWorker,r=`engine-${Math.random().toString(36).slice(2)}`;return new Promise(n=>{const s=o=>{const g=o.data;if(g?.type!=="version"||g.requestId!==r)return;const h=g.engineRevision;a(typeof h=="string"&&h!==""?h:null)},i=setTimeout(()=>a(null),500);function a(o){clearTimeout(i),t.removeEventListener("message",s),n(o)}t.addEventListener("message",s);try{t.startMessages?.(),e.postMessage({type:"getVersion",requestId:r})}catch{a(null)}})}function rt(e,t){const r=()=>e.state==="redundant"?!1:e.state!=="installing"&&e.state!=="parsed"?!0:null,n=r();return n!==null?Promise.resolve(n):new Promise(s=>{const i=()=>{const o=r();o!==null&&(clearTimeout(a),e.removeEventListener("statechange",i),s(o))},a=setTimeout(()=>{e.removeEventListener("statechange",i),s(!1)},t);e.addEventListener("statechange",i)})}async function nt(e){const t=e.waiting;if(!t)return!1;const r=navigator.serviceWorker;return new Promise(n=>{const s=g=>{clearTimeout(o),r.removeEventListener("controllerchange",i),t.removeEventListener("statechange",a),n(g)},i=()=>s(!0),a=()=>{t.state==="activated"?s(!0):t.state==="redundant"&&s(!1)},o=setTimeout(()=>s(!1),B);r.addEventListener("controllerchange",i),t.addEventListener("statechange",a),t.postMessage({type:"skipWaiting"})})}async function st(){try{const e=await navigator.serviceWorker.getRegistrations();for(const t of e)(t.active?.scriptURL.includes("flutter_service_worker")||t.active?.scriptURL.includes("flutter_sw"))&&(await t.unregister(),l("SW","Unregistered old Flutter service worker"))}catch{}}var we="sw-foreign-controller-reload";async function it(e){if(!("serviceWorker"in navigator))return!1;const t=navigator.serviceWorker.controller;if(!t)return!1;let r;try{r=new URL(e,document.baseURI).pathname}catch{return!1}let n;try{n=new URL(t.scriptURL).pathname}catch{return!1}if(n===r)return!1;try{if(sessionStorage.getItem("sw-foreign-controller-reload"))return!1;sessionStorage.setItem(we,"1")}catch{return!1}l("SW",`Foreign controller ${n} detected (expected ${r}); reloading once to recover`);try{await F((async()=>{const s=(await navigator.serviceWorker.getRegistrations()).find(i=>i.active?.scriptURL===t.scriptURL);s&&await s.unregister()})(),X,void 0)}catch{}return self.location.reload(),!0}async function ot(e){const t=e.installing||e.waiting||e.active;return t?t.state==="activated"?!0:new Promise(r=>{const n=a=>{clearTimeout(i),t.removeEventListener("statechange",s),r(a)},s=()=>{t.state==="activated"&&n(!0)},i=setTimeout(()=>n(!1),q);t.addEventListener("statechange",s)}):!1}var at=class{widget;_state={phase:"init",percent:0,message:"Initializing"};subscribers=new Set;updateHandlers=new Set;errorHandlers=new Set;workerFailureHandlers=new Set;_disposed=!1;lastLoggedPercent=-1;constructor(e){this.widget=e}get progress(){return{...this._state}}get disposed(){return this._disposed}subscribe(e){return this.subscribers.add(e),()=>this.subscribers.delete(e)}update(e,t,r){if(!this._disposed&&this._state.phase!=="error"){this._state={phase:e,percent:t,message:r},this.guardWidget("updateProgress",()=>this.widget?.updateProgress(t,r));for(const n of this.subscribers)try{n(this._state)}catch(s){d.error("[Bootstrap] Subscriber error:",s)}}}updateAndLog(e,t,r){if(this._disposed||this._state.phase==="error")return;const n=this.lastLoggedPercent,s=this._state.message,i=Math.max(n,Math.min(t,100));this.lastLoggedPercent=i,this.update(e,i,r),(i>n||r!==s)&&ze(i,r)}error(e,t){this._state={phase:"error",percent:this._state.percent,message:e,...t?{detail:t}:{}},this.guardWidget("showError",()=>this.widget?.showError(e));for(const r of this.subscribers)try{r(this._state)}catch(n){d.error("[Bootstrap] Subscriber error:",n)}for(const r of this.errorHandlers)try{r(this._state)}catch(n){d.error("[Bootstrap] Error handler threw:",n)}}notifyWorkerFailure(e){for(const t of this.workerFailureHandlers)try{t(e)}catch(r){d.error("[Bootstrap] Worker failure handler threw:",r)}}onWorkerFailure(e){return this.workerFailureHandlers.add(e),()=>this.workerFailureHandlers.delete(e)}onError(e){return this.errorHandlers.add(e),()=>this.errorHandlers.delete(e)}guardWidget(e,t){try{t()}catch(r){d.error(`[Bootstrap] Loading widget ${e} failed:`,r)}}onUpdateAvailable(e){return this.updateHandlers.add(e),()=>this.updateHandlers.delete(e)}notifyUpdateAvailable(){for(const e of this.updateHandlers)try{const t=e();t&&typeof t.then=="function"&&t.catch(r=>d.error("[Bootstrap] onUpdateAvailable async handler rejected:",r))}catch(t){d.error("[Bootstrap] onUpdateAvailable handler threw:",t)}}dispose(){this._disposed||(this._disposed=!0,this.guardWidget("dispose",()=>this.widget?.dispose()),this.subscribers.clear())}};function lt(e){const t=window;t.Bootstrap={get progress(){return e.progress},subscribe:r=>e.subscribe(r),onUpdateAvailable:r=>e.onUpdateAvailable(r),onError:r=>e.onError(r),onWorkerFailure:r=>e.onWorkerFailure(r),applyUpdate:async(r=!0)=>{if(!("serviceWorker"in navigator))return!1;const n=await navigator.serviceWorker.getRegistration();if(!n)return!1;const s=await nt(n);return s&&r&&window.location.reload(),s},dispose:()=>e.dispose()},t.updateLoadingProgress=(r,n)=>{const s=Math.max(0,Math.min(100,Number(r)||0));e.updateAndLog("dart-init",s,n??e.progress.message)},t.removeLoadingIndicator=()=>e.dispose()}function ct(e,t){if(!e)return[];const r=`${e}-`,n=`${e}${Y}`,s=t.filter(i=>i!==n&&i.startsWith(r)&&i.endsWith("-manifest")&&i.length>n.length).map(i=>`${i.slice(0,-Y.length)}-`);return t.filter(i=>i===n||i.startsWith(r)&&!s.some(a=>i.startsWith(a)))}function me(e){if(typeof e!="string")return null;const t=e.trim(),r=/^rgba?\(([^)]+)\)$/i.exec(t);if(r){const a=r[1].split(/[\s,/]+/).filter(Boolean).map(o=>Number(o.endsWith("%")?NaN:o));return a.length<3||a.slice(0,3).some(o=>!Number.isFinite(o))?null:[a[0],a[1],a[2]]}if(!/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(t))return null;const n=t.slice(1),s=n.length<=4,i=a=>parseInt(s?n[a].repeat(2):n.slice(a*2,a*2+2),16);return[i(0),i(1),i(2)]}function dt([e,t,r]){const n=s=>Math.max(0,Math.min(255,Math.round(s))).toString(16).padStart(2,"0");return`#${n(e)}${n(t)}${n(r)}`}function U(e){const t=me(e);if(!t)return null;const[r,n,s]=t.map(i=>{const a=i/255;return a<=.03928?a/12.92:((a+.055)/1.055)**2.4});return .2126*r+.7152*n+.0722*s}function ve(e,t){const r=U(e),n=U(t);if(r===null||n===null)return null;const[s,i]=r>=n?[r,n]:[n,r];return(s+.05)/(i+.05)}function ut(e,t,r){return[e[0]+(t[0]-e[0])*r,e[1]+(t[1]-e[1])*r,e[2]+(t[2]-e[2])*r]}var gt=[0,0,0],ht=[255,255,255];function D(e,t,r=4.5){const n=ve(e,t);if(n===null||n>=r)return e;const s=me(e),i=U(t);if(!s||i===null)return e;const a=i>.5?gt:ht;for(let o=1;o<=20;o++){const g=dt(ut(s,a,o/20)),h=ve(g,t);if(h!==null&&h>=r)return g}return e}var W="http://www.w3.org/2000/svg",K="sw-overlay-reload-tried",ft="#ff4444",j=65,P=2*Math.PI*j,pt=class{config;swFilename;cachePrefix;container=null;logoContainer=null;progressCircle=null;statusText=null;statusContainer=null;progressBar=null;percentageText=null;reloadButton=null;styleElement=null;stallTimer=null;stallBudgetMs=N;currentPercent=0;disposed=!1;errored=!1;dots=null;constructor(e,t,r){this.config=e,this.swFilename=t,this.cachePrefix=r}mount(){try{this.injectStyles(),this.container=this.createDOM(),document.body.appendChild(this.container),this.resetStallTimer()}catch(e){throw this.clearStallTimer(),this.container?.remove(),this.styleElement?.remove(),this.container=null,this.styleElement=null,this.logoContainer=null,this.progressCircle=null,this.progressBar=null,this.statusText=null,this.statusContainer=null,this.percentageText=null,this.reloadButton=null,e}}text(e){return this.config.strings?.[e]??M[e]}get background(){return this.config.theme==="dark"||this.config.theme==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches?"#1a1a2e":"#f4fdf7"}get errorColor(){return D(ft,this.background)}updateProgress(e,t){if(this.disposed)return;const r=this.currentPercent;if(this.currentPercent=Math.max(this.currentPercent,Math.min(e,100)),this.currentPercent>r&&this.hideReloadOverlay(),this.progressCircle){const n=P-this.currentPercent/100*P;this.progressCircle.style.strokeDashoffset=String(n)}this.progressBar?.setAttribute("aria-valuenow",String(Math.round(this.currentPercent))),this.statusText&&this.statusText.textContent!==t&&(this.statusText.textContent=t),this.percentageText&&this.config.showPercentage&&(this.percentageText.textContent=`${Math.round(this.currentPercent)}%`),this.resetStallTimer()}showError(e){if(this.disposed||!this.statusText)return;const t=navigator.onLine===!1;this.statusText.textContent=t?this.text("offline"):e,this.statusText.style.color=this.errorColor,this.statusContainer?.setAttribute("role","alert"),this.statusContainer?.setAttribute("aria-live","assertive"),this.errored=!0,this.clearStallTimer(),this.dots&&(this.dots.hidden=!0),this.showReloadOverlay()}async onReloadClick(){if(this.reloadButton&&(this.reloadButton.classList.add("is-loading"),this.reloadButton.setAttribute("disabled","true")),!this.reloadWasTried()){this.rememberReloadTried(),window.location.reload();return}await this.resetCache()}reloadWasTried(){try{return sessionStorage.getItem(K)!==null}catch{return!0}}rememberReloadTried(){try{sessionStorage.setItem(K,"1")}catch{}}forgetReloadTried(){try{sessionStorage.removeItem(K)}catch{}}labelReloadButton(){if(!this.reloadButton)return;const e=this.reloadWasTried()?this.text("reset"):this.text("reload");this.reloadButton.setAttribute("aria-label",e),this.reloadButton.title=e}dispose(){if(this.disposed)return;if(this.disposed=!0,this.clearStallTimer(),this.forgetReloadTried(),this.container){this.container.style.opacity="0",this.container.style.transition="opacity 0.4s ease-out";const t=this.container;let r=!1;const n=()=>{r||(r=!0,t.removeEventListener("transitionend",s),this.container?.remove(),this.styleElement?.remove(),this.container=null,this.styleElement=null)},s=i=>{i.target===t&&n()};t.addEventListener("transitionend",s),setTimeout(n,600)}const e=document.querySelector("flutter-view");e&&(e.style.pointerEvents="")}injectStyles(){this.styleElement=document.createElement("style");const e=te(),t=e?.nonce||e?.getAttribute("nonce")||"";t&&(this.styleElement.nonce=t,this.styleElement.setAttribute("nonce",t)),this.styleElement.textContent=this.getCSS(),document.head.appendChild(this.styleElement)}createDOM(){const e=document.createElement("div");e.id="sw-loading";const t=document.createElement("div");t.className="sw-logo-container",this.logoContainer=t;const r=document.createElementNS(W,"svg");r.setAttribute("class","sw-progress-ring"),r.setAttribute("viewBox","0 0 140 140");const n=document.createElementNS(W,"circle");n.setAttribute("class","sw-progress-ring-bg"),n.setAttribute("cx","70"),n.setAttribute("cy","70"),n.setAttribute("r",String(j)),n.setAttribute("vector-effect","non-scaling-stroke"),this.progressCircle=document.createElementNS(W,"circle"),this.progressCircle.setAttribute("class","sw-progress-ring-fill"),this.progressCircle.setAttribute("cx","70"),this.progressCircle.setAttribute("cy","70"),this.progressCircle.setAttribute("r",String(j)),this.progressCircle.setAttribute("vector-effect","non-scaling-stroke"),this.progressCircle.style.strokeDasharray=String(P),this.progressCircle.style.strokeDashoffset=String(P),r.appendChild(n),r.appendChild(this.progressCircle);const s=document.createElement("div");if(s.className="sw-logo-artwork",s.setAttribute("role","progressbar"),s.setAttribute("aria-label","Loading"),s.setAttribute("aria-valuemin","0"),s.setAttribute("aria-valuemax","100"),s.setAttribute("aria-valuenow","0"),this.progressBar=s,s.appendChild(r),this.config.logo){const o=document.createElement("img");o.src=this.config.logo,o.className="sw-logo-image",o.alt="Logo",s.appendChild(o)}if(t.appendChild(s),this.reloadButton=document.createElement("button"),this.reloadButton.className="sw-reload-overlay",this.reloadButton.type="button",this.labelReloadButton(),this.reloadButton.appendChild(this.createReloadIcon()),this.reloadButton.addEventListener("click",()=>void this.onReloadClick()),t.appendChild(this.reloadButton),e.appendChild(t),this.config.title){const o=document.createElement("h1");o.className="sw-title",o.textContent=this.config.title,e.appendChild(o)}const i=document.createElement("div");i.className="sw-status",i.setAttribute("aria-live","polite"),this.statusContainer=i,this.statusText=document.createElement("span"),this.statusText.textContent=this.text("starting");const a=document.createElement("span");return a.className="sw-loading-dots",a.setAttribute("aria-hidden","true"),this.dots=a,i.appendChild(this.statusText),i.appendChild(a),e.appendChild(i),this.config.showPercentage&&(this.percentageText=document.createElement("div"),this.percentageText.className="sw-percentage",this.percentageText.textContent="0%",e.appendChild(this.percentageText)),e}showReloadOverlay(){this.logoContainer?.classList.add("is-stalled"),this.labelReloadButton()}hideReloadOverlay(){this.errored||this.logoContainer?.classList.remove("is-stalled")}resetStallTimer(){this.clearStallTimer(),!this.disposed&&this.currentPercent<100&&(this.stallTimer=setTimeout(()=>{d.warn("[Bootstrap] Loading appears stalled"),this.showReloadOverlay()},this.stallBudgetMs))}expectSilence(){this.stallBudgetMs!==12e4&&(this.stallBudgetMs=Pe,this.stallTimer&&this.resetStallTimer())}expectProgress(){this.stallBudgetMs!==3e4&&(this.stallBudgetMs=N,this.stallTimer&&this.resetStallTimer())}clearStallTimer(){this.stallTimer&&(clearTimeout(this.stallTimer),this.stallTimer=null)}createReloadIcon(){const e=document.createElementNS(W,"svg");for(const[t,r]of Object.entries({viewBox:"0 0 24 24",width:"28",height:"28","aria-hidden":"true",focusable:"false",fill:"none",stroke:"currentColor","stroke-width":"2.25","stroke-linecap":"round","stroke-linejoin":"round"}))e.setAttribute(t,r);for(const t of["M3 12a9 9 0 0 1 15.5-6.3L21 8","M21 3v5h-5","M21 12a9 9 0 0 1-15.5 6.3L3 16","M3 21v-5h5"]){const r=document.createElementNS(W,"path");r.setAttribute("d",t),e.appendChild(r)}return e}async resetCache(){await F(this.clearCachingLayer(),X,void 0),this.forgetReloadTried(),window.location.reload()}async clearCachingLayer(){try{if("caches"in window){const e=await caches.keys(),t=typeof this.cachePrefix=="string"&&this.cachePrefix?this.cachePrefix:null,r=t?ct(t,e):e;await Promise.all(r.map(n=>caches.delete(n))),d.info(`[Bootstrap] Reset: deleted ${r.length} cache(s), kept ${e.length-r.length}`+(t?` (prefix "${t}")`:" (no prefix known, deleted all)"))}if("serviceWorker"in navigator){const e=await navigator.serviceWorker.getRegistrations();await Promise.all(e.filter(t=>this.isOwnRegistration(t)).map(t=>t.unregister()))}sessionStorage.removeItem(we)}catch(e){d.error("[Bootstrap] Reset error:",e)}}isOwnRegistration(e){if(!this.swFilename)return!0;const t=e.active??e.waiting??e.installing;if(!t)return!1;try{return new URL(t.scriptURL).pathname===new URL(this.swFilename,document.baseURI).pathname}catch{return!1}}getCSS(){const e=this.config.color,t=Ke(e,"80"),r=this.config.theme==="dark"||this.config.theme==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches,n=r?"#1a1a2e":"#f4fdf7",s=r?"#b0b0b0":"#666",i=D(e,n),a=D(e,"#ffffff",3);return`
+      html, body {
+        background: ${n};
+      }
+      #sw-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        box-sizing: border-box;
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        /* A long message on a short viewport (a phone held in landscape)
+           overflows a centred column in both directions, and the overflow
+           above the top edge of a scroll container cannot be reached.
+           \`safe\` drops to flex-start exactly when that would happen; the
+           plain \`center\` above stays for browsers that drop the whole
+           declaration. */
+        justify-content: safe center;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: ${n};
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        animation: sw-fadeIn 0.6s ease-in;
+      }
+      @keyframes sw-fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .sw-logo-container {
+        position: relative;
+        display: inline-block;
+        width: 140px;
+        height: 140px;
+        margin-bottom: 2rem;
+        flex: none;
+      }
+      .sw-logo-artwork {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
+      }
+      .sw-logo-container.is-stalled .sw-logo-artwork {
+        filter: blur(6px) saturate(0.8);
+        opacity: 0.55;
+        transform: scale(0.96);
+      }
+      .sw-progress-ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+        /* An outer <svg> clips to its viewport by default, and the arc's
+           drop-shadow glow reaches past it: without this the glow was cut
+           off in a straight line beside and above the ring. */
+        overflow: visible;
+      }
+      .sw-progress-ring-bg {
+        fill: none;
+        stroke: ${r?"rgba(255,255,255,0.1)":"rgba(0,0,0,0.08)"};
+        stroke-width: 4;
+      }
+      .sw-progress-ring-fill {
+        fill: none;
+        stroke: ${e};
+        stroke-width: 4;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 0.3s ease;
+        filter: drop-shadow(0 0 8px ${t});
+      }
+      .sw-logo-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      }
+      .sw-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 0 1rem 0;
+        color: ${i};
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+      .sw-status {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: ${s};
+        margin-top: 1rem;
+        /* 100% of the padded root, so the gutter holds on every viewport —
+           90vw sat under the scrollbar on desktop. The second bound keeps
+           the line length readable on a wide one. */
+        max-width: min(100%, 40rem);
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+      .sw-loading-dots::after {
+        content: '...';
+        display: inline-block;
+        width: 1.5em;
+        text-align: left;
+        overflow: hidden;
+        vertical-align: bottom;
+        /* This box inherits \`overflow-wrap: anywhere\` from .sw-status, so
+           nothing but \`white-space\` keeps the three dots on one line: the
+           animation used to sweep the width from 0, and below ~0.75em they
+           wrapped onto three lines inside the box. It grew three lines tall
+           and \`vertical-align: bottom\` hung the extra two above the
+           message — the reported glitch. */
+        white-space: pre;
+        animation: sw-dots 1.5s steps(4, end) infinite;
+      }
+      /* Clipped rather than resized: a width sweep changes the box's
+         footprint mid-cycle, so on a line the message nearly fills the dots
+         jumped to a line of their own and back, shifting everything below
+         them. The insets match the widths this used to animate. */
+      @keyframes sw-dots {
+        0%, 100% { clip-path: inset(0 1.5em 0 0); }
+        25% { clip-path: inset(0 1em 0 0); }
+        50% { clip-path: inset(0 0.5em 0 0); }
+        75% { clip-path: inset(0 0 0 0); }
+      }
+      .sw-percentage {
+        font-size: 0.9rem;
+        color: ${s};
+        opacity: 0.7;
+        margin-top: 0.5rem;
+      }
+      .sw-reload-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 64px;
+        height: 64px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: ${a};
+        color: #fff;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        /* Not just transparent: an invisible button still took keyboard
+           focus, with an invisible focus ring, and Enter reloaded the page
+           mid-download. Screen readers listed it too. */
+        visibility: hidden;
+        transform: translate(-50%, -50%) scale(0.6);
+        box-shadow:
+          0 10px 28px rgba(0, 0, 0, 0.28),
+          0 0 0 0 ${t};
+        transition:
+          opacity 0.35s ease,
+          visibility 0.35s,
+          transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .sw-logo-container.is-stalled .sw-reload-overlay {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+        animation: sw-reload-pulse 2.2s ease-out infinite;
+      }
+      .sw-reload-overlay:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+        box-shadow:
+          0 14px 34px rgba(0, 0, 0, 0.35),
+          0 0 0 6px ${t};
+        animation: none;
+      }
+      .sw-reload-overlay:active {
+        transform: translate(-50%, -50%) scale(0.94);
+        animation: none;
+      }
+      .sw-reload-overlay:focus-visible {
+        outline: none;
+        box-shadow:
+          0 10px 28px rgba(0, 0, 0, 0.28),
+          0 0 0 4px ${t};
+      }
+      .sw-reload-overlay:disabled {
+        cursor: wait;
+        opacity: 0.85;
+        animation: none;
+      }
+      .sw-reload-overlay svg {
+        transition: transform 0.3s ease;
+      }
+      .sw-reload-overlay:hover svg {
+        transform: rotate(-45deg);
+      }
+      .sw-reload-overlay.is-loading svg {
+        animation: sw-reload-spin 0.9s linear infinite;
+      }
+      @keyframes sw-reload-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes sw-reload-pulse {
+        0% { box-shadow: 0 10px 28px rgba(0,0,0,0.28), 0 0 0 0 ${t}; }
+        70% { box-shadow: 0 10px 28px rgba(0,0,0,0.28), 0 0 0 14px transparent; }
+        100% { box-shadow: 0 10px 28px rgba(0,0,0,0.28), 0 0 0 0 transparent; }
+      }
+      @media (max-width: 480px) {
+        .sw-logo-container { width: 120px; height: 120px; }
+        .sw-logo-image { width: 100px; height: 100px; }
+        .sw-reload-overlay { width: 56px; height: 56px; }
+        .sw-title { font-size: 1.6rem; }
+      }
+      /* A phone in landscape leaves ~320px of height. Last, so it also
+         trims the block above on a short *and* narrow viewport. */
+      @media (max-height: 480px) {
+        #sw-loading { padding: 16px; }
+        .sw-logo-container { width: 88px; height: 88px; margin-bottom: 0.75rem; }
+        .sw-logo-image { width: 72px; height: 72px; }
+        .sw-reload-overlay { width: 44px; height: 44px; }
+        .sw-reload-overlay svg { width: 20px; height: 20px; }
+        .sw-title { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .sw-status { font-size: 1rem; margin-top: 0.5rem; }
+        .sw-percentage { margin-top: 0.25rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #sw-loading { animation: none; }
+        .sw-loading-dots::after { animation: none; }
+        .sw-progress-ring-fill { transition: none; }
+        .sw-logo-container.is-stalled .sw-reload-overlay { animation: none; }
+        .sw-reload-overlay, .sw-reload-overlay svg,
+        .sw-logo-artwork { transition: none; }
+      }
+    `}},be="sw-canvaskit-local";function wt(){try{return sessionStorage.getItem(be)!==null}catch{return!1}}function ye(e){try{return sessionStorage.getItem("sw-canvaskit-local")!==null?"already-set":(sessionStorage.setItem(be,e.slice(0,200)||"1"),"set")}catch{return"unavailable"}}function mt(e){const t=ye(`app load failed: ${e}`);return t!=="set"?(l("CanvasKit",`App failed with the CDN engine (${e}); not reloading: `+(t==="already-set"?"local engine already forced this session":"sessionStorage unavailable, cannot guarantee a single reload")),!1):(l("CanvasKit",`App failed with the CDN engine (${e}); reloading once with the local engine`),window.location.reload(),!0)}var vt=5e3;async function bt(e,t,r){try{if(navigator.onLine===!1)return l("CanvasKit","App failed while offline; not retrying with the local engine"),!1;const n=yt(e);let s;if(n.includes(t)?s=!0:/\bhttps?:\/\//.test(n)?s=!1:s=!await Se(`${t}/${r.wasmFile}`),!s)return l("CanvasKit","App failure does not involve the CDN engine; not retrying with the local engine"),!1;const i=new URL(`${b}/${r.wasmFile}`,document.baseURI).href;return await Se(i)?!0:(l("CanvasKit","Local engine is unreachable too; not reloading"),!1)}catch{return!1}}function yt(e){if(e instanceof Error){const t=e.cause instanceof Error?` ${e.cause.message}`:"";return`${e.message}${t}`}if(typeof Event<"u"&&e instanceof Event){const t=e.target,r=t?.src??t?.href;return typeof r=="string"?r:""}return String(e)}async function Se(e){try{const t=await ue(new Request(e,{method:"GET",headers:{Range:"bytes=0-0"},cache:"no-store"}),vt);return await t.arrayBuffer().catch(()=>{}),t.ok}catch{return!1}}function St(){return{hasImageCodecs:Ct()==="blink"&&typeof ImageDecoder<"u",hasChromiumBreakIterators:typeof Intl<"u"&&"v8BreakIterator"in Intl&&"Segmenter"in Intl,supportsWasmGC:kt(),crossOriginIsolated:!!window.crossOriginIsolated,webGLVersion:Tt()}}function Et(e,t){for(const r of e)if(!(!r.compileTarget&&!r.renderer)&&!(r.compileTarget==="dart2wasm"&&!t.supportsWasmGC)&&!(r.renderer==="skwasm"&&(!t.supportsWasmGC||t.webGLVersion<1)))return r;return e.find(r=>r.compileTarget)??null}function Ee(e,t){if(e.renderer==="skwasm"){let r="skwasm";return(!t.hasImageCodecs||!t.hasChromiumBreakIterators)&&(r="skwasm_heavy"),{jsFile:`${r}.js`,wasmFile:`${r}.wasm`}}return t.hasChromiumBreakIterators&&t.hasImageCodecs?{jsFile:"chromium/canvaskit.js",wasmFile:"chromium/canvaskit.wasm"}:{jsFile:"canvaskit.js",wasmFile:"canvaskit.wasm"}}async function xt(e,t,r,n=!1){if(n)return l("CanvasKit",`Using local: ${b}/ (built with --no-web-resources-cdn)`),b;const s=Ee(t,r);if(e&&wt())return l("CanvasKit",`Using local: ${b}/ (CDN failed earlier in this tab session)`),b;if(e){const i=`${$e}/${e}`,a=`${i}/${s.jsFile}`;try{l("CanvasKit",`Probing CDN: ${a}`);const o=await ue(new Request(a,{method:"GET",headers:{Range:"bytes=0-0"},cache:"no-store"}),_e);if(o.ok)return await o.arrayBuffer(),l("CanvasKit","CDN available"),i;xe(`HTTP ${o.status}`)}catch(o){l("CanvasKit","CDN failed, falling back to local"),xe(o instanceof Error?o.message:String(o))}}return l("CanvasKit",`Using local: ${b}/`),b}function xe(e){const t=ye(`CDN probe failed: ${e}`);l("CanvasKit",`CDN probe failed (${e}); `+(t==="unavailable"?"sessionStorage unavailable, will probe again next load":"using local for the rest of this tab session"))}function Ct(){return navigator.vendor==="Google Inc."||navigator.userAgent.includes("Edg/")?"blink":navigator.vendor==="Apple Computer, Inc."?"webkit":navigator.vendor===""&&navigator.userAgent.includes("Firefox")?"gecko":"unknown"}function kt(){try{const e=new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]);return WebAssembly.validate(e)}catch{return!1}}function Tt(){let e=null;try{if(e=document.createElement("canvas"),e.width=1,e.height=1,e.getContext("webgl2"))return 2;if(e.getContext("webgl"))return 1}catch{}finally{if(e)try{(e.getContext("webgl2")??e.getContext("webgl"))?.getExtension("WEBGL_lose_context")?.loseContext()}catch{}}return-1}var Ce=class extends Error{constructor(){super('_flutter.loader not available — flutter.js was not inlined into bootstrap.js (regenerate with "dart run sw:generate")'),this.name="FlutterLoaderMissingError"}};async function Lt(e,t,r,n,s,i={initializing:"Initializing Flutter engine",running:"Starting application"}){const a=window;a._flutter??={},a._flutter.buildConfig={engineRevision:t,builds:r};const o=a._flutter;if(!o?.loader)throw new Ce;l("Flutter","Starting Flutter loader"),await o.loader.load({config:{canvasKitBaseUrl:e.endsWith("/")?e:`${e}/`},onEntrypointLoaded:async g=>{n(p.dartEntryLoaded,i.initializing),l("Flutter","Entry point loaded, initializing engine");const h=document.querySelector("flutter-view");h&&(h.style.pointerEvents="none");const m=(v,C)=>{l("Flutter",v);try{s?.(C)}catch(z){d.error("[Bootstrap] Engine error handler threw:",z)}throw C};let x;try{x=await g.initializeEngine()}catch(v){return m("Engine initialization failed",v)}n(p.dartEntry,i.running),l("Flutter","Engine initialized, running app");try{await x.runApp()}catch(v){return m("App failed to start",v)}l("Flutter","App started")}})}function At(e){const{ui:t}=e,r=t.showWidget?new pt(t,e.build.swFilename,e.build.cachePrefix):null,n=new at(r);try{r?.mount()}catch(i){d.error("[Bootstrap] Loading widget failed to mount; continuing without it:",i)}const s=()=>n.notifyUpdateAvailable();return window.addEventListener("sw-update-available",s),Xe(i=>n.notifyWorkerFailure(i)),Wt(n,e,r),n}async function Wt(e,t,r){const{build:n,ui:s}=t,i=u=>s.strings[u],a=u=>s.minProgress+u/100*(s.maxProgress-s.minProgress),o=(u,c,y)=>{e.updateAndLog(u,a(c),y)};o("init",p.start,i("starting"));const g=new Set,h=new Map;let m=0,x=0,v=null,C=!1;const z="serviceWorker"in navigator?qe(u=>{const c=u;if(c.swVersion!==n.swVersion){v=c.swVersion;return}if(C||(C=!0,r?.expectProgress()),!m&&c.resourcesCount&&(m=c.resourcesCount,x=c.resourcesSize),!m||!c.counted||!c.resourceKey)return;if(c.status==="completed"||c.status==="cached"||c.status==="updated")g.add(c.resourceKey),h.set(c.resourceKey,c.resourceSize);else if(c.status==="loading"&&c.loaded>0){const k=h.get(c.resourceKey)??0;c.loaded>k&&h.set(c.resourceKey,c.loaded)}const y=Math.min(g.size,m);let S;if(x>0){let k=0;for(const I of h.values())k+=I;S=Math.min(100,k/x*100)}else S=y/m*100;const G=p.canvaskit+S/100*(p.assets-p.canvaskit);o("assets",G,Ne(i("resources"),{done:y,total:m}))}):null;let Ae=!0;const H=()=>{if(!Ae||(Ae=!1,z?.(),v===null||C))return;const u=he();u===null||u===n.swVersion||d.warn(`[Bootstrap] No sw-progress from v${n.swVersion}; every message came from v${String(v)}, and v${u} is still in control. This bootstrap and the service worker are from different builds, so the resource counter stayed empty. Check that bootstrap.js is served with Cache-Control: no-cache.`)};window.addEventListener("flutter-first-frame",H,{once:!0});try{if(await it(n.swFilename))return;o("init",p.init,i("environment")),l("Init","Detecting browser capabilities");const u=St();l("Init",`WebGL: ${u.webGLVersion}, WasmGC: ${u.supportsWasmGC}, ImageCodecs: ${u.hasImageCodecs}`),o("sw",p.sw,i("worker"));const c=await Ge(n.swFilename,n.swVersion);if(c&&await Ze(c,n.engineRevision,()=>o("sw",p.sw,i("update"))))return;o("canvaskit",p.canvaskit,i("engine"));const y=Et(n.builds,u);if(!y)throw new Error("No compatible Flutter build found for this browser");const S=await xt(n.engineRevision,y,u,n.useLocalCanvasKit??!1);window.addEventListener("flutter-first-frame",()=>{e.disposed||e.dispose()},{once:!0}),o("assets",p.canvaskit+5,i("app")),he()!==n.swVersion&&r?.expectSilence();const G=S!==b,k=Ee(y,u);let I=!1;const $t=async f=>{if(G&&!(f instanceof Ce)&&await bt(f,S,k)){const J=f instanceof Error?f.message:String(f);if(mt(J))return}ke(e,s,f)},We=f=>{I||(I=!0,H(),$t(f))};try{await Lt(S,n.engineRevision,n.builds,(f,J)=>{o("dart-entry",f,J)},We,{initializing:i("initializing"),running:i("running")})}catch(f){We(f)}}catch(u){ke(e,s,u),H()}}function ke(e,t,r){const n=r instanceof Error?r.message:String(r);d.error("[Bootstrap] Pipeline error:",r),e.error(t.strings.failed,n)}var V={"logLevel":"warn","engineRevision":"9cd60c2018612c4602571f959abc20236181c996","swVersion":"7d4b4d5","swFilename":"sw.js","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}],"cachePrefix":"confessione","useLocalCanvasKit":true,"uiDefaults":{"showWidget":false}};Z(V.logLevel);var Te="__swBootstrapStarted";function Le(){const e=window;if(e[Te]){d.warn("[Bootstrap] bootstrap.js was loaded twice; ignoring the second copy");return}e[Te]=!0;const t=te(),r=Me(t),n=Fe(V,r);Ve(V);const s=At(n);lt(s)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Le,{once:!0}):Le()})();
